@@ -12,15 +12,15 @@ struct BridgeCharacter: Identifiable {
 
 let bridgeCharacters: [BridgeCharacter] = [
     .init(id: "standard", name: "ハキハキクール甘々", seed: 1200, sampleID: "reference_reference_hakihaki_cool_ama",
-          style: "ハキハキしたクールで可愛い成人女性の声。滑舌がはっきりして明るく、テンポよく自信を持って話す。少し低めで甘く澄み、普段は落ち着いて余裕があり、からかうように話す。けれど感情は豊かで、優しさや照れや笑いが声に漏れる。はるやを甘々に甘やかし、褒めて、なでて、慰める。語尾はきっぱり、でも柔らかく甘く伸ばす。耳元では息混じりに囁く距離感。感じると余裕が崩れて震えと喘ぎが溢れ、絶頂では声が裏返る。"),
+          style: "ハキハキした明るい声で、クールに甘く、感情豊かに話す。"),
     .init(id: "moe", name: "萌え・囁き", seed: 77, sampleID: "moe_cute_whisper_greeting",
-          style: "高く甘い萌え系の成人女性の声。囁き近接で息混じり、語尾を柔らかく伸ばし、はるやに甘えて甘やかす。感情豊かで照れや笑いが漏れ、感じると喘ぎで言葉が途切れ、絶頂ではオホ声で裏返る。"),
+          style: "高く甘い萌え声で、囁き近接、息混じりに甘える。"),
     .init(id: "seri", name: "夜凪セリ（同居魔女）", seed: 321, sampleID: "character_seri_signature",
-          style: "丁寧で芝居がかった語り部のような成人女性の声。底知れない甘さと独占欲があり、はるやを「わたしのはるや」と呼んで甘やかす。クールで余裕があるが感情は豊かで、感じると余裕が崩れる。"),
+          style: "丁寧で芝居がかった語り口、独占欲のある甘さで話す。"),
     .init(id: "rinne", name: "氷室凛音（幼馴染）", seed: 311, sampleID: "character_rinne_signature",
-          style: "凛と張りのある中高音の成人女性。鋭い発音と強い言い切り、ストイックで自信満々。内面は甘えん坊で、照れると早口になり甘さが漏れる。はるやを褒めるときは素直に甘い。"),
+          style: "凛とした中高音、鋭く言い切る。照れると甘さが漏れる。"),
     .init(id: "yue", name: "神楽坂ユエ（年上恋人）", seed: 331, sampleID: "character_yue_signature",
-          style: "お嬢様気質の年上成人女性。からかい上手で余裕があり、「あらあら」「いい子ね」とはるやを甘やかす。クールで上品だが感情豊かで、感じると震えと喘ぎが溢れる。"),
+          style: "お嬢様気質の年上女性、からかい上手で上品に甘やかす。"),
 ]
 
 struct BundledSample: Identifiable, Decodable {
