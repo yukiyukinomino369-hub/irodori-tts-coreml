@@ -8,9 +8,9 @@ import AppIntents
 struct BridgeCharacter: Identifiable {
     let id: String
     let name: String
-    let style: String
     let seed: Int
     let sampleID: String
+    let style: String
 }
 
 let bridgeCharacters: [BridgeCharacter] = [

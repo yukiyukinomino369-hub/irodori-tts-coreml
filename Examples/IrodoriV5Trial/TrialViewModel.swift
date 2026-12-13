@@ -32,6 +32,7 @@ struct SynthesisHistory {
 
 @MainActor
 final class TrialViewModel: ObservableObject {
+    static weak var shared: TrialViewModel?
     struct Installation: Equatable {
         let url: URL
         let format: IrodoriV5ModelVariant
@@ -477,7 +478,6 @@ final class TrialViewModel: ObservableObject {
 
 // MARK: - Muse連携
 extension TrialViewModel {
-    static weak var shared: TrialViewModel?
 
     func startBridge() {
         Self.shared = self
