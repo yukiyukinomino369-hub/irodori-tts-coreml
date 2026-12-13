@@ -1,9 +1,6 @@
 import Foundation
 import Network
 import SwiftUI
-#if canImport(AppIntents)
-import AppIntents
-#endif
 
 struct BridgeCharacter: Identifiable {
     let id: String
@@ -187,19 +184,6 @@ final class MuseBridgeServer {
     }
 }
 
-#if canImport(AppIntents)
-struct SpeakIntent: AppIntent {
-    static var title: LocalizedStringResource = "Irodoriで喋る"
-    static var openAppWhenRun: Bool = false
-    @Parameter(title: "テキスト") var text: String
-    @Parameter(title: "キャラ", default: "standard") var speaker: String
-    func perform() async throws -> some IntentResult {
-        guard let model = TrialViewModel.shared else { return .result() }
-        _ = try await model.bridgeSpeakLines([BridgeLine(speaker: speaker, text: text, style: nil, seed: nil)])
-        return .result()
-    }
-}
-#endif
 
 struct BridgeView: View {
     @ObservedObject var model: TrialViewModel
