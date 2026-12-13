@@ -6,5 +6,11 @@
     <true/>
     <key>LSSupportsOpeningDocumentsInPlace</key>
     <true/>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>MuseからTailscale経由で発話リクエストを受け取ります</string>
+    <key>NSBonjourServices</key>
+    <array><string>_irodori._tcp</string></array>
+    <key>UIBackgroundModes</key>
+    <array><string>audio</string></array>
 </dict>
 </plist>

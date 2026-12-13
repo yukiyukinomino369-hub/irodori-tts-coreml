@@ -103,6 +103,9 @@ final class TrialViewModel: ObservableObject {
     @Published private(set) var storageMessage: String?
     @Published private(set) var playing: URL?
     @Published var alert: AlertMessage?
+    @Published private(set) var bridgeToken = ""
+    @Published private(set) var bridgeStatus = "未起動"
+    private var bridgeServer: MuseBridgeServer?
 
     private let documents: URL
     private let store: IrodoriV5ModelStore
@@ -126,6 +129,7 @@ final class TrialViewModel: ObservableObject {
         reloadReferences()
         let selected = UserDefaults.standard.string(forKey: "trialReferenceID")
         selectedReference = references.first { $0.id.uuidString == selected }
+        startBridge()
     }
 
     var busy: Bool { activity != nil }
@@ -162,7 +166,7 @@ final class TrialViewModel: ObservableObject {
         }
         if choices != installations { installations = choices }
         let preferred = UserDefaults.standard.string(forKey: "trialWeightFormat")
-        let next = choices.first { $0.format.rawValue == preferred } ?? choices.first
+        let next = choices.first { $0.format.rawValue == preferred } ?? choices.first { $0.format == .int8 } ?? choices.first
         if next != activeModel {
             stopPlayback()
             clearCandidate()
@@ -468,5 +472,132 @@ final class TrialViewModel: ObservableObject {
             do { try await action() }
             catch { self.alert = AlertMessage(text: error.localizedDescription) }
         }
+    }
+}
+
+// MARK: - Muse連携
+extension TrialViewModel {
+    static weak var shared: TrialViewModel?
+
+    func startBridge() {
+        Self.shared = self
+        let defaults = UserDefaults.standard
+        if bridgeToken.isEmpty {
+            bridgeToken = defaults.string(forKey: "museBridgeToken") ?? UUID().uuidString
+            defaults.set(bridgeToken, forKey: "museBridgeToken")
+        }
+        let server = MuseBridgeServer()
+        server.token = bridgeToken
+        server.onHealth = { [weak self] in
+            await MainActor.run {
+                ["ok": true, "modelReady": self?.ready ?? false, "warmed": self?.warmed ?? false,
+                 "busy": self?.busy ?? false, "samples": SampleLibrary.all().count,
+                 "characters": bridgeCharacters.map(\.id)]
+            }
+        }
+        server.onStop = { [weak self] in await MainActor.run { self?.stopPlayback() } }
+        server.onSpeakLines = { [weak self] lines in
+            guard let self else { throw IrodoriV5Error.input("アプリが起動していません") }
+            return try await self.bridgeSpeakLines(lines)
+        }
+        do {
+            try server.start()
+            bridgeServer = server
+            bridgeStatus = "待受中 :18090（Tailscale経由可）"
+        } catch {
+            bridgeStatus = "起動失敗: \(error.localizedDescription)"
+        }
+        // 速度: モデルがあれば起動直後に事前ロード
+        if ready {
+            Task { try? await Task.sleep(nanoseconds: 500_000_000); self.preload() }
+        }
+    }
+
+    func character(_ id: String) -> BridgeCharacter {
+        bridgeCharacters.first { $0.id == id } ?? bridgeCharacters[0]
+    }
+
+    func useCharacterReference(_ character: BridgeCharacter) {
+        Task {
+            do {
+                let ref = try await ensureCharacterReference(character)
+                select(ref)
+                status = "\(character.name) の参照音声を設定しました"
+            } catch { alert = AlertMessage(text: error.localizedDescription) }
+        }
+    }
+
+    func playBundled(_ sample: BundledSample) {
+        do { play(try SampleLibrary.decodedURL(sample)) }
+        catch { alert = AlertMessage(text: error.localizedDescription) }
+    }
+
+    func importBundled(_ sample: BundledSample) {
+        do { importReference(try SampleLibrary.decodedURL(sample)) }
+        catch { alert = AlertMessage(text: error.localizedDescription) }
+    }
+
+    private func ensureCharacterReference(_ character: BridgeCharacter) async throws -> IrodoriV5Reference {
+        let key = "museCharacterRef-\(character.id)"
+        if let saved = UserDefaults.standard.string(forKey: key),
+           let found = references.first(where: { $0.id.uuidString == saved }) { return found }
+        guard let sample = SampleLibrary.all().first(where: { $0.id == character.sampleID }) else {
+            throw IrodoriV5Error.input("キャラ参照サンプルがありません: \(character.id)")
+        }
+        let url = try SampleLibrary.decodedURL(sample)
+        let (item, _) = try await engine.importReference(from: url)
+        reloadReferences()
+        UserDefaults.standard.set(item.id.uuidString, forKey: key)
+        return item
+    }
+
+    private func cacheURL(_ line: BridgeLine, _ character: BridgeCharacter, _ refID: String) -> URL {
+        let raw = "\(character.id)|\(refID)|\(line.seed ?? character.seed)|\(line.style ?? character.style)|\(line.text)"
+        var hash: UInt64 = 1469598103934665603
+        for byte in raw.utf8 { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
+        let dir = clipDirectory.appendingPathComponent("bridge-cache", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent(String(hash, radix: 16) + ".wav")
+    }
+
+    private func synthesizeLine(_ line: BridgeLine) async throws -> (url: URL, seconds: Double, rtf: Double, cached: Bool) {
+        let character = character(line.speaker)
+        let reference = try await ensureCharacterReference(character)
+        let cached = cacheURL(line, character, reference.id.uuidString)
+        if FileManager.default.fileExists(atPath: cached.path) {
+            let player = try AVAudioPlayer(contentsOf: cached)
+            return (cached, player.duration, 0, true)
+        }
+        let request = try makeRequest(text: line.text, style: line.style ?? character.style,
+                                      seed: String(line.seed ?? character.seed), reference: reference)
+        let result = try await engine.synthesize(request)
+        try result.writeWAV(to: cached)
+        metrics = result.metrics
+        history.record(rtf: result.metrics.rtf, total: result.metrics.totalRTF)
+        return (cached, result.metrics.audioSeconds, result.metrics.rtf, false)
+    }
+
+    func bridgeSpeakLines(_ lines: [BridgeLine]) async throws -> [[String: Any]] {
+        guard ready else { throw IrodoriV5Error.input("モデル未配置です") }
+        activity = "Muse連携で合成中…"
+        defer { activity = nil; refreshModels() }
+        var results: [[String: Any]] = []
+        // 先読み: 現在行の再生中に次行を合成する
+        var pending: Task<(url: URL, seconds: Double, rtf: Double, cached: Bool), Error>?
+        if let first = lines.first { pending = Task { try await self.synthesizeLine(first) } }
+        for (index, line) in lines.enumerated() {
+            guard let current = pending else { break }
+            let clip = try await current.value
+            if index + 1 < lines.count {
+                let next = lines[index + 1]
+                pending = Task { try await self.synthesizeLine(next) }
+            } else { pending = nil }
+            play(clip.url)
+            let wait = UInt64(max(clip.seconds, 0.1) * 1_000_000_000)
+            try? await Task.sleep(nanoseconds: wait)
+            results.append(["speaker": line.speaker, "seconds": clip.seconds,
+                            "rtf": clip.rtf, "cached": clip.cached])
+        }
+        return results
     }
 }

@@ -16,7 +16,7 @@ private let editor = Color(uiColor: .tertiarySystemFill)
 #endif
 
 struct TrialView: View {
-    private enum Page { case synthesis, models, references }
+    private enum Page { case synthesis, models, references, bridge }
 
     @StateObject var model: TrialViewModel
     @State private var page = Page.synthesis
@@ -43,6 +43,9 @@ struct TrialView: View {
             NavigationStack { references }
                 .tabItem { Label("参照音声", systemImage: "person.crop.circle") }
                 .tag(Page.references)
+            NavigationStack { BridgeView(model: model) }
+                .tabItem { Label("Muse連携", systemImage: "network") }
+                .tag(Page.bridge)
         }
         .tint(colorScheme == .dark ? lightIndigo : indigo)
         .fileImporter(isPresented: $importing, allowedContentTypes: [.audio], allowsMultipleSelection: false) { result in
