@@ -1,6 +1,9 @@
 import IrodoriTTSV5
 import AVFoundation
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 struct SynthesisHistory {
     struct Summary {
@@ -106,7 +109,10 @@ final class TrialViewModel: ObservableObject {
     @Published var alert: AlertMessage?
     @Published private(set) var bridgeToken = ""
     @Published private(set) var bridgeStatus = "未起動"
+    @Published private(set) var sampleRevision = 0
     private var bridgeServer: MuseBridgeServer?
+    private var keepalivePlayer: AVAudioPlayer?
+    private var keepaliveObserversInstalled = false
 
     private let documents: URL
     private let store: IrodoriV5ModelStore
@@ -409,7 +415,7 @@ final class TrialViewModel: ObservableObject {
         do {
             #if os(iOS)
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playback, mode: .spokenAudio)
+            try session.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers])
             try session.setActive(true)
             #endif
             let audio = try AVAudioPlayer(contentsOf: url)
@@ -492,10 +498,34 @@ extension TrialViewModel {
             await MainActor.run {
                 ["ok": true, "modelReady": self?.ready ?? false, "warmed": self?.warmed ?? false,
                  "busy": self?.busy ?? false, "samples": SampleLibrary.all().count,
+                 "uploadedSamples": SampleLibrary.uploaded().count,
                  "characters": bridgeCharacters.map(\.id)]
             }
         }
         server.onStop = { [weak self] in await MainActor.run { self?.stopPlayback() } }
+        server.onSamplesChanged = { [weak self] id in
+            await MainActor.run {
+                // キャラ参照サンプルが差し替わったら登録済み参照を無効化して次回取り直す
+                for character in bridgeCharacters where character.sampleID == id {
+                    UserDefaults.standard.removeObject(forKey: "museCharacterRef-\(character.id)")
+                }
+                self?.sampleRevision += 1
+                self?.status = "サンプルを更新しました: \(id)"
+            }
+        }
+        server.onSetReference = { [weak self] sampleID, characterID in
+            guard let self else { throw IrodoriV5Error.input("アプリが起動していません") }
+            return try await self.bridgeSetReference(sampleID: sampleID, characterID: characterID)
+        }
+        server.onPlaySample = { [weak self] sampleID in
+            guard let self else { throw IrodoriV5Error.input("アプリが起動していません") }
+            try await MainActor.run {
+                guard let sample = SampleLibrary.all().first(where: { $0.id == sampleID }) else {
+                    throw IrodoriV5Error.input("サンプルがありません: \(sampleID)")
+                }
+                self.playBundled(sample)
+            }
+        }
         server.onSpeakLines = { [weak self] lines in
             guard let self else { throw IrodoriV5Error.input("アプリが起動していません") }
             return try await self.bridgeSpeakLines(lines)
@@ -507,6 +537,7 @@ extension TrialViewModel {
         } catch {
             bridgeStatus = "起動失敗: \(error.localizedDescription)"
         }
+        startKeepalive()
         // 速度: モデルがあれば起動直後に事前ロード
         if ready {
             Task { try? await Task.sleep(nanoseconds: 500_000_000); self.preload() }
@@ -515,6 +546,81 @@ extension TrialViewModel {
 
     func character(_ id: String) -> BridgeCharacter {
         bridgeCharacters.first { $0.id == id } ?? bridgeCharacters[0]
+    }
+
+    // バックグラウンド常駐: 無音ループ再生でaudio background modeを維持し、
+    // ブリッジ受信→合成→再生を画面OFFでも続けやすくする（iOSの裁量で止まる場合あり）
+    func startKeepalive() {
+        #if os(iOS)
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers])
+        try? session.setActive(true)
+        if keepalivePlayer == nil {
+            let dir = clipDirectory.appendingPathComponent("bridge-cache", isDirectory: true)
+            try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            let url = dir.appendingPathComponent("keepalive-silence.wav")
+            if !FileManager.default.fileExists(atPath: url.path) {
+                // 1秒・8kHz・mono・16bit無音WAV
+                var wav = Data()
+                let sampleRate: UInt32 = 8000
+                let dataSize: UInt32 = sampleRate * 2
+                func append32(_ v: UInt32) { var x = v.littleEndian; wav.append(Data(bytes: &x, count: 4)) }
+                func append16(_ v: UInt16) { var x = v.littleEndian; wav.append(Data(bytes: &x, count: 2)) }
+                wav.append(Data("RIFF".utf8)); append32(36 + dataSize); wav.append(Data("WAVEfmt ".utf8))
+                append32(16); append16(1); append16(1); append32(sampleRate); append32(sampleRate * 2)
+                append16(2); append16(16); wav.append(Data("data".utf8)); append32(dataSize)
+                wav.append(Data(count: Int(dataSize)))
+                try? wav.write(to: url)
+            }
+            keepalivePlayer = try? AVAudioPlayer(contentsOf: url)
+            keepalivePlayer?.numberOfLoops = -1
+            keepalivePlayer?.volume = 0.01
+        }
+        if keepalivePlayer?.isPlaying == false { keepalivePlayer?.play() }
+        guard !keepaliveObserversInstalled else { return }
+        keepaliveObserversInstalled = true
+        NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification,
+                                               object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.startKeepalive() }
+        }
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification,
+                                               object: nil, queue: .main) { [weak self] note in
+            let type = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            if type == AVAudioSession.InterruptionType.ended.rawValue {
+                Task { @MainActor in self?.startKeepalive() }
+            }
+        }
+        #endif
+    }
+
+    func deleteUploadedSample(_ sample: BundledSample) {
+        do {
+            if try SampleLibrary.deleteUploaded(id: sample.id) {
+                for character in bridgeCharacters where character.sampleID == sample.id {
+                    UserDefaults.standard.removeObject(forKey: "museCharacterRef-\(character.id)")
+                }
+                sampleRevision += 1
+                status = "サンプルを削除しました: \(sample.id)"
+            }
+        } catch { alert = AlertMessage(text: error.localizedDescription) }
+    }
+
+    func bridgeSetReference(sampleID: String, characterID: String?) async throws -> [String: Any] {
+        guard let sample = SampleLibrary.all().first(where: { $0.id == sampleID }) else {
+            throw IrodoriV5Error.input("サンプルがありません: \(sampleID)")
+        }
+        let url = try SampleLibrary.decodedURL(sample)
+        let (item, clipped) = try await engine.importReference(from: url)
+        reloadReferences()
+        select(item)
+        var result: [String: Any] = ["ok": true, "sample": sampleID, "referenceID": item.id.uuidString,
+                                     "clipped": clipped]
+        if let characterID, bridgeCharacters.contains(where: { $0.id == characterID }) {
+            UserDefaults.standard.set(item.id.uuidString, forKey: "museCharacterRef-\(characterID)")
+            result["character"] = characterID
+        }
+        status = "参照音声を設定しました: \(sample.title)"
+        return result
     }
 
     func useCharacterReference(_ character: BridgeCharacter) {
