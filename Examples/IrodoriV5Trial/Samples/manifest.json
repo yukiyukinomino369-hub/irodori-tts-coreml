@@ -1,0 +1,906 @@
+[
+ {
+  "id": "standard_01_greeting",
+  "title": "01_greeting",
+  "category": "standard",
+  "file": "standard_01_greeting.b64.txt",
+  "reference": true,
+  "character": "standard"
+ },
+ {
+  "id": "standard_02_pamper_praise",
+  "title": "02_pamper_praise",
+  "category": "standard",
+  "file": "standard_02_pamper_praise.b64.txt",
+  "reference": true,
+  "character": "standard"
+ },
+ {
+  "id": "standard_03_pamper_headpat",
+  "title": "03_pamper_headpat",
+  "category": "standard",
+  "file": "standard_03_pamper_headpat.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_04_pamper_comfort",
+  "title": "04_pamper_comfort",
+  "category": "standard",
+  "file": "standard_04_pamper_comfort.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_05_teasing",
+  "title": "05_teasing",
+  "category": "standard",
+  "file": "standard_05_teasing.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_06_weak",
+  "title": "06_weak",
+  "category": "standard",
+  "file": "standard_06_weak.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_07_strong",
+  "title": "07_strong",
+  "category": "standard",
+  "file": "standard_07_strong.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_08_climax",
+  "title": "08_climax",
+  "category": "standard",
+  "file": "standard_08_climax.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_09_oho",
+  "title": "09_oho",
+  "category": "standard",
+  "file": "standard_09_oho.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "standard_10_afterglow",
+  "title": "10_afterglow",
+  "category": "standard",
+  "file": "standard_10_afterglow.b64.txt",
+  "reference": false,
+  "character": "standard"
+ },
+ {
+  "id": "acting_01_teasing",
+  "title": "01_teasing",
+  "category": "acting",
+  "file": "acting_01_teasing.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_02_shy",
+  "title": "02_shy",
+  "category": "acting",
+  "file": "acting_02_shy.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_03_jealous",
+  "title": "03_jealous",
+  "category": "acting",
+  "file": "acting_03_jealous.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_04_sleepy",
+  "title": "04_sleepy",
+  "category": "acting",
+  "file": "acting_04_sleepy.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_05_angry_pout",
+  "title": "05_angry_pout",
+  "category": "acting",
+  "file": "acting_05_angry_pout.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_06_laughing",
+  "title": "06_laughing",
+  "category": "acting",
+  "file": "acting_06_laughing.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_07_crying_comfort",
+  "title": "07_crying_comfort",
+  "category": "acting",
+  "file": "acting_07_crying_comfort.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_08_whisper_ear",
+  "title": "08_whisper_ear",
+  "category": "acting",
+  "file": "acting_08_whisper_ear.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_09_commanding",
+  "title": "09_commanding",
+  "category": "acting",
+  "file": "acting_09_commanding.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_10_begging",
+  "title": "10_begging",
+  "category": "acting",
+  "file": "acting_10_begging.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_11_weak",
+  "title": "11_weak",
+  "category": "acting",
+  "file": "acting_11_weak.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_12_strong",
+  "title": "12_strong",
+  "category": "acting",
+  "file": "acting_12_strong.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_13_climax",
+  "title": "13_climax",
+  "category": "acting",
+  "file": "acting_13_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_14_oho",
+  "title": "14_oho",
+  "category": "acting",
+  "file": "acting_14_oho.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_15_afterglow",
+  "title": "15_afterglow",
+  "category": "acting",
+  "file": "acting_15_afterglow.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_16_morning",
+  "title": "16_morning",
+  "category": "acting",
+  "file": "acting_16_morning.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_17_praise",
+  "title": "17_praise",
+  "category": "acting",
+  "file": "acting_17_praise.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_18_scolding_sweet",
+  "title": "18_scolding_sweet",
+  "category": "acting",
+  "file": "acting_18_scolding_sweet.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_19_embarrassed",
+  "title": "19_embarrassed",
+  "category": "acting",
+  "file": "acting_19_embarrassed.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "acting_20_excited",
+  "title": "20_excited",
+  "category": "acting",
+  "file": "acting_20_excited.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_01_tsundere",
+  "title": "01_tsundere",
+  "category": "archetype",
+  "file": "archetype_01_tsundere.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_02_kuudere",
+  "title": "02_kuudere",
+  "category": "archetype",
+  "file": "archetype_02_kuudere.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_03_dandere",
+  "title": "03_dandere",
+  "category": "archetype",
+  "file": "archetype_03_dandere.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_04_yandere_sweet",
+  "title": "04_yandere_sweet",
+  "category": "archetype",
+  "file": "archetype_04_yandere_sweet.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_05_ojousama",
+  "title": "05_ojousama",
+  "category": "archetype",
+  "file": "archetype_05_ojousama.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_06_maid",
+  "title": "06_maid",
+  "category": "archetype",
+  "file": "archetype_06_maid.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_07_teacher",
+  "title": "07_teacher",
+  "category": "archetype",
+  "file": "archetype_07_teacher.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_08_childhood_friend",
+  "title": "08_childhood_friend",
+  "category": "archetype",
+  "file": "archetype_08_childhood_friend.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_09_oneesan",
+  "title": "09_oneesan",
+  "category": "archetype",
+  "file": "archetype_09_oneesan.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_10_amaenbo",
+  "title": "10_amaenbo",
+  "category": "archetype",
+  "file": "archetype_10_amaenbo.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_11_cool_senpai",
+  "title": "11_cool_senpai",
+  "category": "archetype",
+  "file": "archetype_11_cool_senpai.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_12_genki_sports",
+  "title": "12_genki_sports",
+  "category": "archetype",
+  "file": "archetype_12_genki_sports.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_13_saint",
+  "title": "13_saint",
+  "category": "archetype",
+  "file": "archetype_13_saint.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_14_villainess",
+  "title": "14_villainess",
+  "category": "archetype",
+  "file": "archetype_14_villainess.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_15_witch_storyteller",
+  "title": "15_witch_storyteller",
+  "category": "archetype",
+  "file": "archetype_15_witch_storyteller.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_16_detective",
+  "title": "16_detective",
+  "category": "archetype",
+  "file": "archetype_16_detective.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_17_narrator",
+  "title": "17_narrator",
+  "category": "archetype",
+  "file": "archetype_17_narrator.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_18_radio_dj",
+  "title": "18_radio_dj",
+  "category": "archetype",
+  "file": "archetype_18_radio_dj.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_19_announcer",
+  "title": "19_announcer",
+  "category": "archetype",
+  "file": "archetype_19_announcer.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_20_asmr_whisper",
+  "title": "20_asmr_whisper",
+  "category": "archetype",
+  "file": "archetype_20_asmr_whisper.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_21_sleepy_story",
+  "title": "21_sleepy_story",
+  "category": "archetype",
+  "file": "archetype_21_sleepy_story.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_22_tipsy",
+  "title": "22_tipsy",
+  "category": "archetype",
+  "file": "archetype_22_tipsy.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_23_crying_breakdown",
+  "title": "23_crying_breakdown",
+  "category": "archetype",
+  "file": "archetype_23_crying_breakdown.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_24_laughing_fit",
+  "title": "24_laughing_fit",
+  "category": "archetype",
+  "file": "archetype_24_laughing_fit.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_25_angry_shout",
+  "title": "25_angry_shout",
+  "category": "archetype",
+  "file": "archetype_25_angry_shout.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_26_trembling_fear",
+  "title": "26_trembling_fear",
+  "category": "archetype",
+  "file": "archetype_26_trembling_fear.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_27_embarrassed_panic",
+  "title": "27_embarrassed_panic",
+  "category": "archetype",
+  "file": "archetype_27_embarrassed_panic.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_28_proud_doya",
+  "title": "28_proud_doya",
+  "category": "archetype",
+  "file": "archetype_28_proud_doya.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_29_deadpan",
+  "title": "29_deadpan",
+  "category": "archetype",
+  "file": "archetype_29_deadpan.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_30_heroine_passion",
+  "title": "30_heroine_passion",
+  "category": "archetype",
+  "file": "archetype_30_heroine_passion.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_31_seductive_oneesan",
+  "title": "31_seductive_oneesan",
+  "category": "archetype",
+  "file": "archetype_31_seductive_oneesan.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_32_innocent_pure",
+  "title": "32_innocent_pure",
+  "category": "archetype",
+  "file": "archetype_32_innocent_pure.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_33_trickster",
+  "title": "33_trickster",
+  "category": "archetype",
+  "file": "archetype_33_trickster.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_34_melancholic",
+  "title": "34_melancholic",
+  "category": "archetype",
+  "file": "archetype_34_melancholic.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_35_cheer_support",
+  "title": "35_cheer_support",
+  "category": "archetype",
+  "file": "archetype_35_cheer_support.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "archetype_36_motherly",
+  "title": "36_motherly",
+  "category": "archetype",
+  "file": "archetype_36_motherly.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_01_pride_cool_climax",
+  "title": "01_pride_cool_climax",
+  "category": "timbre",
+  "file": "timbre_01_pride_cool_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_01_pride_cool_greeting",
+  "title": "01_pride_cool_greeting",
+  "category": "timbre",
+  "file": "timbre_01_pride_cool_greeting.b64.txt",
+  "reference": true,
+  "character": ""
+ },
+ {
+  "id": "timbre_01_pride_cool_pamper",
+  "title": "01_pride_cool_pamper",
+  "category": "timbre",
+  "file": "timbre_01_pride_cool_pamper.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_02_witch_storyteller_climax",
+  "title": "02_witch_storyteller_climax",
+  "category": "timbre",
+  "file": "timbre_02_witch_storyteller_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_02_witch_storyteller_greeting",
+  "title": "02_witch_storyteller_greeting",
+  "category": "timbre",
+  "file": "timbre_02_witch_storyteller_greeting.b64.txt",
+  "reference": true,
+  "character": ""
+ },
+ {
+  "id": "timbre_02_witch_storyteller_pamper",
+  "title": "02_witch_storyteller_pamper",
+  "category": "timbre",
+  "file": "timbre_02_witch_storyteller_pamper.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_03_sharp_bright_climax",
+  "title": "03_sharp_bright_climax",
+  "category": "timbre",
+  "file": "timbre_03_sharp_bright_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_03_sharp_bright_greeting",
+  "title": "03_sharp_bright_greeting",
+  "category": "timbre",
+  "file": "timbre_03_sharp_bright_greeting.b64.txt",
+  "reference": true,
+  "character": ""
+ },
+ {
+  "id": "timbre_03_sharp_bright_pamper",
+  "title": "03_sharp_bright_pamper",
+  "category": "timbre",
+  "file": "timbre_03_sharp_bright_pamper.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_04_mysterious_sweet_climax",
+  "title": "04_mysterious_sweet_climax",
+  "category": "timbre",
+  "file": "timbre_04_mysterious_sweet_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "timbre_04_mysterious_sweet_greeting",
+  "title": "04_mysterious_sweet_greeting",
+  "category": "timbre",
+  "file": "timbre_04_mysterious_sweet_greeting.b64.txt",
+  "reference": true,
+  "character": ""
+ },
+ {
+  "id": "timbre_04_mysterious_sweet_pamper",
+  "title": "04_mysterious_sweet_pamper",
+  "category": "timbre",
+  "file": "timbre_04_mysterious_sweet_pamper.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "character_seri_signature",
+  "title": "seri_signature",
+  "category": "character",
+  "file": "character_seri_signature.b64.txt",
+  "reference": true,
+  "character": "seri"
+ },
+ {
+  "id": "character_rinne_signature",
+  "title": "rinne_signature",
+  "category": "character",
+  "file": "character_rinne_signature.b64.txt",
+  "reference": true,
+  "character": "rinne"
+ },
+ {
+  "id": "character_yue_signature",
+  "title": "yue_signature",
+  "category": "character",
+  "file": "character_yue_signature.b64.txt",
+  "reference": true,
+  "character": "yue"
+ },
+ {
+  "id": "character_witch_seed321_greeting",
+  "title": "witch_seed321_greeting",
+  "category": "character",
+  "file": "character_witch_seed321_greeting.b64.txt",
+  "reference": true,
+  "character": "seri"
+ },
+ {
+  "id": "character_pride_seed311_greeting",
+  "title": "pride_seed311_greeting",
+  "category": "character",
+  "file": "character_pride_seed311_greeting.b64.txt",
+  "reference": true,
+  "character": "rinne"
+ },
+ {
+  "id": "character_hybrid_seed331_greeting",
+  "title": "hybrid_seed331_greeting",
+  "category": "character",
+  "file": "character_hybrid_seed331_greeting.b64.txt",
+  "reference": true,
+  "character": "yue"
+ },
+ {
+  "id": "moe_cute_whisper_climax",
+  "title": "cute_whisper_climax",
+  "category": "moe",
+  "file": "moe_cute_whisper_climax.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe_cute_whisper_greeting",
+  "title": "cute_whisper_greeting",
+  "category": "moe",
+  "file": "moe_cute_whisper_greeting.b64.txt",
+  "reference": true,
+  "character": "moe"
+ },
+ {
+  "id": "moe_cute_whisper_strong",
+  "title": "cute_whisper_strong",
+  "category": "moe",
+  "file": "moe_cute_whisper_strong.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe_cute_whisper_weak",
+  "title": "cute_whisper_weak",
+  "category": "moe",
+  "file": "moe_cute_whisper_weak.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe_oho_moe_climax",
+  "title": "oho_moe_climax",
+  "category": "moe",
+  "file": "moe_oho_moe_climax.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe_oho_moe_strong",
+  "title": "oho_moe_strong",
+  "category": "moe",
+  "file": "moe_oho_moe_strong.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe_oho_moe_weak",
+  "title": "oho_moe_weak",
+  "category": "moe",
+  "file": "moe_oho_moe_weak.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_01_foreplay_01",
+  "title": "01_foreplay_01",
+  "category": "moe-story",
+  "file": "moe-story_01_foreplay_01.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_01_foreplay_07",
+  "title": "01_foreplay_07",
+  "category": "moe-story",
+  "file": "moe-story_01_foreplay_07.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_02_fellatio_03",
+  "title": "02_fellatio_03",
+  "category": "moe-story",
+  "file": "moe-story_02_fellatio_03.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_02_fellatio_09",
+  "title": "02_fellatio_09",
+  "category": "moe-story",
+  "file": "moe-story_02_fellatio_09.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_03_sex_04",
+  "title": "03_sex_04",
+  "category": "moe-story",
+  "file": "moe-story_03_sex_04.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_03_sex_10",
+  "title": "03_sex_10",
+  "category": "moe-story",
+  "file": "moe-story_03_sex_10.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_04_second_round_03",
+  "title": "04_second_round_03",
+  "category": "moe-story",
+  "file": "moe-story_04_second_round_03.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "moe-story_04_second_round_09",
+  "title": "04_second_round_09",
+  "category": "moe-story",
+  "file": "moe-story_04_second_round_09.b64.txt",
+  "reference": false,
+  "character": "moe"
+ },
+ {
+  "id": "voice_adopted_climax",
+  "title": "adopted_climax",
+  "category": "voice",
+  "file": "voice_adopted_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_adopted_greeting",
+  "title": "adopted_greeting",
+  "category": "voice",
+  "file": "voice_adopted_greeting.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_adopted_strong",
+  "title": "adopted_strong",
+  "category": "voice",
+  "file": "voice_adopted_strong.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_adopted_weak",
+  "title": "adopted_weak",
+  "category": "voice",
+  "file": "voice_adopted_weak.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_cool_beauty_climax",
+  "title": "cool_beauty_climax",
+  "category": "voice",
+  "file": "voice_cool_beauty_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_cool_beauty_greeting",
+  "title": "cool_beauty_greeting",
+  "category": "voice",
+  "file": "voice_cool_beauty_greeting.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_cool_beauty_strong",
+  "title": "cool_beauty_strong",
+  "category": "voice",
+  "file": "voice_cool_beauty_strong.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_cool_beauty_weak",
+  "title": "cool_beauty_weak",
+  "category": "voice",
+  "file": "voice_cool_beauty_weak.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_bright_girl_climax",
+  "title": "bright_girl_climax",
+  "category": "voice",
+  "file": "voice_bright_girl_climax.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_bright_girl_greeting",
+  "title": "bright_girl_greeting",
+  "category": "voice",
+  "file": "voice_bright_girl_greeting.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_bright_girl_strong",
+  "title": "bright_girl_strong",
+  "category": "voice",
+  "file": "voice_bright_girl_strong.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "voice_bright_girl_weak",
+  "title": "bright_girl_weak",
+  "category": "voice",
+  "file": "voice_bright_girl_weak.b64.txt",
+  "reference": false,
+  "character": ""
+ },
+ {
+  "id": "reference_reference_hakihaki_cool_ama",
+  "title": "standard reference 29s",
+  "category": "reference",
+  "file": "reference_reference_hakihaki_cool_ama.b64.txt",
+  "reference": true,
+  "character": "standard"
+ },
+ {
+  "id": "reference_reference_short_greeting",
+  "title": "standard reference short",
+  "category": "reference",
+  "file": "reference_reference_short_greeting.b64.txt",
+  "reference": true,
+  "character": "standard"
+ }
+]
